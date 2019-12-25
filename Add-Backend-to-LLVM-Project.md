@@ -5,13 +5,40 @@ I am using `mybackend` as a placeholder for the name of the backend you're tryin
 Each backend has its own folder at:
 `llvm-project/llvm/target/mybackend`
 
-build files:
-CMakeLists.txt
-LLVMBuild.txt
+and that new target folder has to be registered in the `LLVMBuild.txt` file in the `llvm-project/llvm/target` folder:
+```
+[common]
+subdirectories =
+  ... ; other backends
+  mybackend
 
+```
+That way the build system knows about the new target folder and will include it in the build.
+TODO: Add minimum files in target folder
 
-llvm/include:
-Triple.h
+Each target is tightly coupled into the rest of the LLVM code. The Triple class is the center point of this. We need to change the Triple.h and Triple.cpp to add out new backend into the LLVM code.
 
-llvm/support:
-Triple.cpp
+The Triple.h file is located at `llvm-project/llvm/include/llvm/ADT`. Here you add an new entry to the `ArchType` enum:
+```cpp
+class Triple {
+public:
+  enum ArchType {
+    UnknownArch,
+
+    ... // other targets
+
+    mybackend,
+    LastArchType = mybackend   // if you add your backend to the end of the enum, 
+                               // be sure to change the 'LastArchtType' as well.
+```
+
+The Triple.cpp file is located at `llvm-project/llvm/support`. There are several methods that `switch` on the value of the `ArchType` enum that need to be extended with a `case` for the new `mybackend`. Visit these functions (at time of writing):
+* getArchTypeName
+* getArchTypePrefix
+* getArchTypeForLLVMName
+* parseArch
+* getDefaultFormat
+* getArchPointerBitWidth
+* get32BitArchVariant
+* get64BitArchVariant
+
