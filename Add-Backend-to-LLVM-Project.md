@@ -16,6 +16,10 @@ subdirectories =
 That way the build system knows about the new target folder and will include it in the build.
 TODO: Add minimum files in target folder
 
+Use the `-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=mybackend` flag on the cmake run to create the build files for your target.
+A complete command line would look something like this (executed from `llvm-project/build`):
+`cmake -G "Unix Makefiles" -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=mybackend ../llvm`
+
 Each target is tightly coupled into the rest of the LLVM code. The Triple class is the center point of this. We need to change the Triple.h and Triple.cpp to add out new backend into the LLVM code.
 
 The Triple.h file is located at `llvm-project/llvm/include/llvm/ADT`. Here you add an new entry to the `ArchType` enum:
