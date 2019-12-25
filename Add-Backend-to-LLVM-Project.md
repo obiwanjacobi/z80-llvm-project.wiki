@@ -3,9 +3,9 @@ All paths will be referenced from the llvm-project root path.
 I am using `mybackend` as a placeholder for the name of the backend you're trying to add.
 
 Each backend has its own folder at:
-`llvm-project/llvm/target/mybackend`
+`llvm-project/llvm/lib/target/mybackend`
 
-and that new target folder has to be registered in the `LLVMBuild.txt` file in the `llvm-project/llvm/target` folder:
+and that new target folder has to be registered in the `LLVMBuild.txt` file in the `llvm-project/llvm/lib/target` folder:
 ```
 [common]
 subdirectories =
