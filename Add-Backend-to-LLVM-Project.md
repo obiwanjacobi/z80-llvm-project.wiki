@@ -22,7 +22,7 @@ A complete command line would look something like this (executed from `llvm-proj
 cmake -G "Unix Makefiles" -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=mybackend ../llvm
 ```
 
-Each target is tightly coupled into the rest of the LLVM code. The Triple class is the center point of this. We need to change the Triple.h and Triple.cpp to add out new backend into the LLVM code.
+Each target is tightly coupled into the rest of the LLVM code. The Triple class is the center point of this. We need to change the Triple.h and Triple.cpp to add our new backend into the LLVM code.
 
 The Triple.h file is located at `llvm-project/llvm/include/llvm/ADT`. Here you add an new entry to the `ArchType` enum:
 ```cpp
@@ -35,7 +35,7 @@ public:
 
     mybackend,
     LastArchType = mybackend   // if you add your backend to the end of the enum, 
-                               // be sure to change the 'LastArchtType' as well.
+                               // be sure to change the 'LastArchType' as well.
 ```
 
 The Triple.cpp file is located at `llvm-project/llvm/support`. There are several methods that `switch` on the value of the `ArchType` enum that need to be extended with a `case` for the new `mybackend`. Visit these functions (at time of writing):
