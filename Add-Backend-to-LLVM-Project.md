@@ -21,6 +21,7 @@ A complete command line would look something like this (executed from `llvm-proj
 ```
 cmake -G "Unix Makefiles" -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=mybackend ../llvm
 ```
+See Also: https://llvm.org/docs/CMake.html
 
 Each target is tightly coupled into the rest of the LLVM code. The Triple class is the center point of this. We need to change the Triple.h and Triple.cpp to add our new backend into the LLVM code.
 
