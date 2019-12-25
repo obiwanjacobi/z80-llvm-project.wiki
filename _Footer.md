@@ -1,1 +1,1 @@
-Copyright (c) 2019 - Jacobi Software
+Copyright © 2019 - Jacobi Software
