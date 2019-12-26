@@ -39,7 +39,7 @@ public:
                                // be sure to change the 'LastArchType' as well.
 ```
 
-The Triple.cpp file is located at `llvm-project/llvm/support`. There are several methods that `switch` on the value of the `ArchType` enum that need to be extended with a `case` for the new `mybackend`. Visit these functions (at time of writing):
+The Triple.cpp file is located at `llvm-project/llvm/lib/support`. There are several methods that `switch` on the value of the `ArchType` enum that need to be extended with a `case` for the new `mybackend`. Visit these functions (at time of writing):
 * getArchTypeName
 * getArchTypePrefix
 * getArchTypeForLLVMName
