@@ -13,6 +13,6 @@ Make sure Python package manager `PIP` is installed (`sudo apt install python-pi
 Install `setuptools` the `lit` script depends upon: `pip install setuptools`.
 
 Now install `lit` to be used globally from the `llvm-project/llvm` folder run: 
-'''bash
+```bash
 sudo python /utils/lit/setup.py install
-'''
+```
