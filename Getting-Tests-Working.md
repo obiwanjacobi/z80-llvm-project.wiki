@@ -16,3 +16,5 @@ Now install `lit` to be used globally from the `llvm-project/llvm` folder run:
 ```bash
 sudo python /utils/lit/setup.py install
 ```
+
+There is also (what seems to be a `lit` wrapper) `llvm-lit`. Call it through the build bin folder like so: `llvm-project/build/bin/llvm-lit llvm-project/llvm/test/CodeGen/mybackend`
